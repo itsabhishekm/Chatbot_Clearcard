@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clearcard · Understand my card</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231f6559'/%3E%3Cpath d='M22 10a9 9 0 1 0 0 12M13 16h10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{color-scheme:light;--bg:#f8faf7;--surface:#fff;--ink:#243e38;--muted:#687b75;--line:#dce6df;--accent:#216658;--accent-hover:#164c42;--soft:#edf4ef;--mint:#e0efe6;--notice:#f1eadd;--warn:#865f27;--shadow:0 12px 45px #244b3710}
+body.dark{color-scheme:dark;--bg:#15201d;--surface:#1d2c27;--ink:#e4ede7;--muted:#b0c2b9;--line:#34463d;--accent:#a5ddc3;--accent-hover:#c2edd9;--soft:#263b31;--mint:#2b4638;--notice:#35352a;--warn:#e7c18a;--shadow:0 12px 45px #0002}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;transition:background .2s,color .2s}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:disabled{cursor:not-allowed;opacity:.5}
+h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:'Manrope',system-ui,sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid #c78845;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.25rem;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.brand-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--surface);font-size:1rem}
+.brand-dot{color:var(--accent)}
+.icon-button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.1rem}
+main{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,48px) 60px}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:clamp(1.9rem,3vw,2.75rem);letter-spacing:-.05em;line-height:1.2;margin:8px 0 10px}h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);max-width:60ch}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin:26px 0 24px}
+.tab{padding:15px 26px;font-weight:700;border:1px solid var(--accent);border-bottom:0;border-radius:14px 14px 0 0;background:var(--surface);color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.label{display:block;font-size:.875rem;font-weight:600;margin:0 0 8px}
+select,input[type=text]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.card-title{margin:20px 0 2px;font-size:1.3rem;letter-spacing:-.03em}.sub{color:var(--muted);font-size:.9rem}
+.asof{display:inline-block;margin-top:10px;font-size:.78rem;padding:4px 9px;border-radius:8px;background:var(--notice)}
+.hero{margin:18px 0 6px;padding:16px;border-radius:14px;background:var(--soft)}
+.hero span{display:block;font-size:.8rem;color:var(--muted)}.hero strong{display:block;font-size:1.05rem;margin-top:3px;line-height:1.35}
+.terms{margin:14px 0 0;padding:0;list-style:none}.terms li{padding:11px 0;border-top:1px solid var(--line)}
+.terms span{display:block;font-size:.8rem;color:var(--muted)}.terms strong{font-weight:600;font-size:.95rem}
+.terms .nf{color:var(--muted);font-weight:400;font-style:italic}
+.terms button{display:block;margin-top:3px;font-size:.8rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:0}
+.quote{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--soft);font-size:.82rem;border-radius:0 8px 8px 0;white-space:pre-wrap}
+.ov{width:100%;border-collapse:collapse;margin-top:14px;font-size:.82rem}.ov th{text-align:left;font-weight:600;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}.ov td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}.ov button{text-align:left;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}.ov .nf{color:var(--muted);font-style:italic}
+.note{margin-top:18px;font-size:.8rem;color:var(--muted)}
+.chat{display:flex;flex-direction:column;min-height:560px;max-height:calc(100vh - 80px);padding:0;overflow:hidden}
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-top h2{font-size:1.15rem}.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--mint);margin-left:8px;vertical-align:middle}
+.chat-top small{color:var(--muted)}
+.log{flex:1;overflow-y:auto;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:88%;padding:13px 16px;border-radius:16px;line-height:1.6;word-wrap:break-word}
+.msg.bot{background:var(--soft);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.user{background:var(--accent);color:var(--surface);border-bottom-right-radius:5px;align-self:flex-end}
+.msg.refusal{background:var(--notice)}.msg.err{background:#f8e1de;color:#7a2a20}body.dark .msg.err{background:#4a2824;color:#f3c9c3}
+.msg p+p{margin-top:8px}sup a{font-weight:700;text-decoration:none;padding:0 1px}
+.status{align-self:flex-start;color:var(--muted);font-size:.85rem;font-style:italic}
+.dots::after{content:'';animation:d 1.2s steps(4) infinite}@keyframes d{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.sources{margin-top:12px;border-top:1px solid var(--line);padding-top:9px;font-size:.85rem}
+.sources summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.src{margin-top:9px}.src b{font-weight:600}.src .meta{color:var(--muted);font-size:.78rem}
+.fb{margin-top:10px;display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}
+.fb button{border:1px solid var(--line);border-radius:8px;padding:3px 9px;background:var(--surface)}.fb button.on{background:var(--mint);border-color:var(--accent)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 12px}
+.pill{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.88rem}.pill:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}
+form{display:flex;gap:10px;padding:14px 24px 8px}
+.primary{padding:0 24px;border-radius:12px;background:var(--accent);color:var(--surface);font-weight:700}.primary:hover:not(:disabled){background:var(--accent-hover)}
+.disc{padding:0 24px 16px;font-size:.78rem;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+</style></head>
+<body>
+<header><a class="brand" href="/"><span class="brand-icon">c</span>clearcard<span class="brand-dot">.</span></a>
+<button id="theme" class="icon-button" aria-label="Switch to dark mode">☾</button></header>
+<main>
+  <div class="eyebrow">A CLEARER VIEW OF YOUR CARD.</div>
+  <h1>Understand the terms. <em>Ask in plain language.</em></h1>
+  <p class="lede">Ask a general question about credit cards, or pick one card to ask about its own agreement. Every answer shows where it came from, with the exact wording and page when it comes from an agreement.</p>
+  <div class="tabs"><span class="tab">Understand my card</span></div>
+  <div class="layout">
+    <aside class="panel" id="side"><div class="loading">Loading cards…</div></aside>
+    <section class="panel chat" aria-label="AI Card Assistant">
+      <div class="chat-top"><h2>Your AI Card Assistant<span class="badge">Live</span></h2><small id="chat-sub"></small></div>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="sugg" id="sugg"></div>
+      <form id="form"><label class="sr-only" for="q">Ask about this card</label>
+        <input type="text" id="q" maxlength="500" placeholder="Ask about fees, APR, or your rights…" autocomplete="off" required disabled>
+        <button class="primary" id="send" type="submit" disabled>Ask</button></form>
+      <p class="disc">AI-generated from the submitted agreement only. Not financial or legal advice. Don't enter personal or account details.</p>
+    </section>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={'chase_bank_usa_national_association__col00067_amazon_visa_signature_agreement':'Amazon Visa Signature',
+  'discover_bank__prime_cardmember_agreement_033126':'Discover Prime Card'};
+const small=new Set(['n.a','n.a.','na','of','and']);
+const title=s=>s.toLowerCase().split(/\s+/).map(w=>small.has(w)?w.toUpperCase().replace('OF','of').replace('AND','and'):w[0].toUpperCase()+w.slice(1)).join(' ').replace(/,? N\.A\.?$/i,', N.A.');
+const cardName=c=>NAMES[c.card_key]||c.card_name;
+const issuer=c=>title(c.issuer);
+let cards=[],cur=null,sessionId=null,history=[],busy=false;
+const SUGGEST_CARD=['What is the late fee?','How do I avoid paying interest?','Can I opt out of arbitration?','Is there a foreign transaction fee?'];
+const SUGGEST_ALL=['What is the late fee?','Which cards have no annual fee?','What is a grace period?','Which cards require arbitration?'];
+const LABELS={purchase_apr:'Purchase APR',annual_fee:'Annual fee',late_fee:'Late payment fee',balance_transfer_fee:'Balance transfer fee',cash_advance_fee:'Cash advance fee',foreign_transaction_fee:'Foreign transaction fee',penalty_apr:'Penalty APR',arbitration_clause:'Arbitration clause',class_action_waiver:'Class action waiver',arbitration_opt_out:'Right to opt out of arbitration',governing_law_state:'Governing law',cash_advance_apr:'Cash advance APR',balance_transfer_apr:'Balance transfer APR',interest_free_grace_period:'Interest grace period',payment_due_days:'Payment due timing',returned_payment_fee:'Returned payment fee',jury_trial_waiver:'Jury trial waiver'};
+const KIND={calc:'Calculation',sql:'Comparison across cards',regulation:'Law or regulation mentioned',summary:'Card overview',page:'Agreement text',glossary:'General explanation (not from a card agreement)',table:'Across all cards'};
+let overview=[];
+
+async function api(path,opts){const r=await fetch(path,opts);if(!r.ok){const e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r}
+
+async function init(){
+  try{cards=await (await api('/cards')).json()}catch(e){$('#side').innerHTML='<div class="loading">Could not reach the API. Is the server running?</div>';return}
+  cards.sort((a,b)=>(issuer(a)+cardName(a)).localeCompare(issuer(b)+cardName(b)));
+  const want=new URLSearchParams(location.search).get('card');
+  await selectCard(cards.find(c=>c.card_key===want)?.card_key||'');
+}
+
+async function selectCard(key){
+  $('#side').innerHTML='<div class="loading">Loading…</div>';
+  if(!key){try{overview=await (await api('/overview')).json()}catch(e){overview=[]}
+    cur=null;sessionId=null;history=[];renderSide();resetChat();return}
+  let s;try{s=await (await api('/cards/'+encodeURIComponent(key)+'/summary')).json()}catch(e){$('#side').innerHTML='<div class="loading">Could not load this card.</div>';return}
+  cur=s;sessionId=null;history=[];renderSide();resetChat();
+}
+
+function pickHTML(){return `<label class="label" for="pick">Choose a card</label>
+  <select id="pick"><option value="" ${cur?'':'selected'}>All cards: general questions</option>${cards.map(c=>`<option value="${esc(c.card_key)}" ${cur&&c.card_key===cur.card_key?'selected':''}>${esc(issuer(c))} — ${esc(cardName(c))}</option>`).join('')}</select>`}
+function renderOverview(){
+  const nf='<span class="nf">not stated</span>';
+  $('#side').innerHTML=pickHTML()+`<h2 class="card-title">All ${cards.length} cards</h2><p class="sub">Ask in general, or choose a card above to ask about its own agreement.</p>
+  <table class="ov"><tr><th>Card</th><th>APR</th><th>Annual</th><th>Late fee</th></tr>${overview.map(r=>`<tr><td><button data-card="${esc(r.card_key)}">${esc(cardName(r))}</button></td><td>${r.apr?esc(r.apr):nf}</td><td>${r.annual_fee?esc(r.annual_fee):nf}</td><td>${r.late_fee?esc(r.late_fee):nf}</td></tr>`).join('')}</table>
+  <p class="note">Snapshot of the latest submitted agreements. "Not stated" means the submitted agreement doesn't say. Late fee shows the highest amount.</p>`;
+  $('#pick').onchange=e=>selectCard(e.target.value);
+  $('#side').querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>selectCard(b.dataset.card));
+}
+function renderSide(){
+  if(!cur){renderOverview();return}
+  const t=Object.fromEntries(cur.terms.map(x=>[x.field,x]));
+  const YN={arbitration_clause:['Yes: disputes go to arbitration instead of court','No arbitration clause'],class_action_waiver:['Yes: you give up joining a class action','No class action waiver']};
+  const val=x=>{if(!x||!x.display)return '<span class="nf">Not stated in the submitted agreement</span>';
+    const yn=YN[x.field];if(yn&&/^(true|false)$/i.test(x.display))return esc(yn[/^true$/i.test(x.display)?0:1]);return esc(x.display)};
+  const row=x=>x?`<li><span>${esc(x.label)}</span><strong>${val(x)}</strong>${x.quote?`<button data-src="${esc(x.field)}">Show agreement wording · p. ${x.page}</button><div class="quote" hidden></div>`:''}</li>`:'';
+  $('#side').innerHTML=pickHTML()+`
+  <h2 class="card-title">${esc(cardName(cur))}</h2><p class="sub">${esc(issuer(cur))}</p>
+  <span class="asof">${esc(cur.terms_as_of||'Date not stated')}</span>
+  <div class="hero"><span>Purchase APR</span><strong>${val(t.purchase_apr)}</strong></div>
+  <ul class="terms">${['annual_fee','late_fee','balance_transfer_fee','cash_advance_fee','foreign_transaction_fee','arbitration_clause','class_action_waiver','arbitration_opt_out','governing_law_state'].map(k=>row(t[k])).join('')}</ul>
+  <p class="note">Answers use only this card's submitted agreement. Switching cards starts a new conversation. Choose "All cards" for general questions.</p>`;
+  $('#pick').onchange=e=>selectCard(e.target.value);
+  $('#side').querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{const q=b.nextElementSibling,x=t[b.dataset.src];q.hidden=!q.hidden;q.textContent=q.hidden?'':`“${x.quote}”\n— ${x.source_pdf||'agreement'}, page ${x.page}`});
+}
+
+function resetChat(){
+  $('#log').innerHTML='';$('#chat-sub').textContent=cur?cardName(cur):'All cards';
+  addBot(cur?`<p>Hi! What would you like to understand about <strong>${esc(cardName(cur))}</strong>?</p><p>I can explain its costs, payment timing and your rights, using only its agreement.</p>`
+    :`<p>Hi! Ask me anything about credit card terms, like what a grace period is or which of these ${cards.length} cards charge an annual fee.</p><p>For one card's exact terms, choose it on the left.</p>`);
+  $('#sugg').innerHTML=(cur?SUGGEST_CARD:SUGGEST_ALL).map(q=>`<button class="pill" type="button">${esc(q)}</button>`).join('');
+  $('#sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+  setBusy(false);$('#q').focus();
+}
+function setBusy(b){busy=b;$('#q').disabled=b;$('#send').disabled=b;document.querySelectorAll('#sugg button').forEach(x=>x.disabled=b)}
+function scroll(){const l=$('#log');l.scrollTop=l.scrollHeight}
+function addBot(html,cls=''){const d=document.createElement('div');d.className='msg bot '+cls;d.innerHTML=html;$('#log').append(d);scroll();return d}
+function addUser(text){const d=document.createElement('div');d.className='msg user';d.textContent=text;$('#log').append(d);scroll()}
+
+function renderAnswer(text){ // escape, then turn [n] markers into superscript links
+  return text.split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\[(\d+)\]/g,'<sup><a href="#src-$1">[$1]</a></sup>')+'</p>').join('');
+}
+function renderSources(cites,msgId){
+  const lab=c=>{const f=c.field_name&&(LABELS[c.field_name]||c.field_name.replace(/_/g,' '));
+    if(c.kind==='table')return 'Across all cards: '+(f||'');if(f&&c.kind!=='glossary')return f+(!cur&&c.card_name?' · '+c.card_name:'');return KIND[c.kind]||c.kind};
+  return cites.map(c=>`<div class="src" id="src-${c.marker}"><b>[${c.marker}] ${esc(lab(c))}</b>
+  <div class="meta">${c.page?`Page ${c.page}`:''}${c.source_pdf?` · ${esc(c.source_pdf)}`:''}</div>${c.quote?`<div class="quote">“${esc(c.quote)}”</div>`:''}${c.detail?`<div class="quote">${esc(c.detail)}</div>`:''}</div>`).join('');
+}
+
+async function ask(question){
+  question=question.trim();if(!question||busy)return;
+  setBusy(true);addUser(question);$('#q').value='';
+  const status=document.createElement('div');status.className='status';status.innerHTML='Reading the agreement<span class="dots"></span>';$('#log').append(status);scroll();
+  let bot=null,text='',cites=[],refused=false,done=null,failed=false;
+  const LABEL={input_guard:'Checking your question',agent:'Finding the right clauses',tools:'Searching the agreement',generate:'Writing the answer',verify:'Verifying every sentence against the source'};
+  try{
+    const r=await api('/chat',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({card_key:cur?cur.card_key:null,question,session_id:sessionId,history:history.slice(-6)})});
+    const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
+    for(;;){
+      const {value,done:fin}=await reader.read();if(fin)break;buf+=value;
+      let i;while((i=buf.indexOf('\n\n'))>=0){
+        const block=buf.slice(0,i);buf=buf.slice(i+2);
+        const ev=(block.match(/^event: (.*)$/m)||[])[1],data=JSON.parse((block.match(/^data: (.*)$/m)||[,'null'])[1]);
+        if(ev==='status'&&LABEL[data.node])status.innerHTML=esc(LABEL[data.node])+'<span class="dots"></span>';
+        else if(ev==='refusal')refused=true;
+        else if(ev==='token'){text+=data.text;status.remove();if(!bot)bot=addBot('',refused?'refusal':'');bot.innerHTML=renderAnswer(text);scroll()}
+        else if(ev==='citations')cites=data;
+        else if(ev==='done')done=data;
+        else if(ev==='error'){failed=true;status.remove();addBot(`<p>${esc(data.message)}</p>`,'err')}
+      }
+    }
+  }catch(e){failed=true;status.remove();
+    addBot(`<p>${e.status===429?'You are sending messages too quickly. Please wait a moment and try again.':e.status===404?'This card is no longer available.':'Could not reach the assistant. Please try again.'}</p>`,'err')}
+  status.remove();
+  if(bot&&!failed){
+    if(cites.length)bot.insertAdjacentHTML('beforeend',`<details class="sources" open><summary>Sources (${cites.length})</summary>${renderSources(cites)}</details>`);
+    if(done&&done.status!=='refused'){
+      bot.insertAdjacentHTML('beforeend','<div class="fb">Was this helpful? <button data-r="1" aria-label="Helpful">👍</button><button data-r="-1" aria-label="Not helpful">👎</button></div>');
+      bot.querySelectorAll('.fb button').forEach(b=>b.onclick=async()=>{
+        bot.querySelectorAll('.fb button').forEach(x=>x.classList.toggle('on',x===b));
+        try{await api('/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message_id:done.message_id,rating:+b.dataset.r})})}catch(e){}});
+    }
+    sessionId=done?.session_id||sessionId;
+    history.push({role:'user',content:question},{role:'assistant',content:text.replace(/\s*\[\d+\]/g,'')});
+  }
+  setBusy(false);$('#q').focus();scroll();
+}
+$('#form').onsubmit=e=>{e.preventDefault();ask($('#q').value)};
+$('#theme').onclick=()=>{const d=document.body.classList.toggle('dark');$('#theme').textContent=d?'☀':'☾';$('#theme').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('cc-dark',d?'1':'')}catch(e){}};
+try{if(localStorage.getItem('cc-dark')){document.body.classList.add('dark');$('#theme').textContent='☀'}}catch(e){}
+init();
+</script></body></html>

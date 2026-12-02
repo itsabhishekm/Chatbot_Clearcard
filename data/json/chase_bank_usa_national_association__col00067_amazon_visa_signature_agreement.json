@@ -1,0 +1,943 @@
+{
+  "prompt_version": "extract-v2",
+  "bank_name": "chase_bank_usa_national_association",
+  "bank_folder": "CHASE BANK USA, NATIONAL ASSOCIATION",
+  "card_name": "COL00067 Amazon Visa Signature Agreement",
+  "card_name_source": "file_title",
+  "card_type": "consumer",
+  "market_scope": "us_consumer",
+  "secured": null,
+  "data_scope": "Consumer credit card terms as submitted by the issuer to the CFPB. Covers cards offered to new applicants; it may not include discontinued cards or issuers with fewer than 10,000 accounts. Not verified by the CFPB.",
+  "terms_as_of": "Terms as of October 22, 2021 (PDF creation date)",
+  "comparison_eligible": true,
+  "eligibility_reasons": [],
+  "versions": [
+    {
+      "version_date": "2021-10-22",
+      "version_date_source": "pdf_created",
+      "submission_ids": [
+        "255616"
+      ],
+      "effective_date": null,
+      "is_latest": true,
+      "audit_level": "full",
+      "source_pdfs": [
+        {
+          "file_name": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "role": "agreement",
+          "sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc"
+        }
+      ],
+      "fields": {
+        "submission_id": {
+          "raw_value": "255616",
+          "normalized_value": "255616",
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "found",
+          "display": "255616",
+          "confidence": "high",
+          "approach_tag": "RULE",
+          "note": "from file name",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "card_name": {
+          "raw_value": "COL00067 Amazon Visa Signature Agreement",
+          "normalized_value": null,
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "found",
+          "display": "COL00067 Amazon Visa Signature Agreement",
+          "confidence": "medium",
+          "approach_tag": "RULE",
+          "note": "no card name printed; taken from file title",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "issuer_name_in_pdf": {
+          "raw_value": "JPMorgan Chase Bank, N.A.",
+          "normalized_value": null,
+          "quote": "is an agreement between you (the cardmember) and JPMorgan Chase Bank, N.A.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 4,
+          "location_type": "text",
+          "status": "found",
+          "display": "JPMorgan Chase Bank, N.A.",
+          "confidence": "high",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "folder is Chase Bank USA, N.A.; agreement names JPMorgan Chase Bank, N.A.",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "charter_hint": {
+          "raw_value": "N.A.",
+          "normalized_value": null,
+          "quote": "is an agreement between you (the cardmember) and JPMorgan Chase Bank, N.A.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 4,
+          "location_type": "text",
+          "status": "found",
+          "display": "N.A.",
+          "confidence": "high",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "effective_date": {
+          "raw_value": null,
+          "normalized_value": null,
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "not_present",
+          "display": "Not found in the submitted agreement",
+          "confidence": "high",
+          "approach_tag": "RULE",
+          "note": "no effective date printed; version date falls back to PDF creation date (2021)",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "card_type": {
+          "raw_value": "default: not stated",
+          "normalized_value": "consumer",
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "found",
+          "display": "default: not stated",
+          "confidence": "medium",
+          "approach_tag": "RULE",
+          "note": "default: not stated",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "market_scope": {
+          "raw_value": "default: not stated",
+          "normalized_value": "us_consumer",
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "found",
+          "display": "default: not stated",
+          "confidence": "medium",
+          "approach_tag": "RULE",
+          "note": "default: not stated",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "secured": {
+          "raw_value": null,
+          "normalized_value": null,
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "not_present",
+          "display": "Not found in the submitted agreement",
+          "confidence": "high",
+          "approach_tag": "RULE",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "issuer_contact": {
+          "raw_value": "please call 1-800-235-9978",
+          "normalized_value": {
+            "phone": [
+              "1-800-235-9978"
+            ],
+            "website": null,
+            "address": "P.O. Box 15298, Wilmington, DE 19850-5298"
+          },
+          "quote": "please call 1-800-235-9978",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "text",
+          "status": "found",
+          "display": "please call 1-800-235-9978",
+          "confidence": "medium",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "address is the arbitration rejection address",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "purchase_apr": {
+          "raw_value": "14.24% to 22.24% (variable)",
+          "normalized_value": {
+            "min": 14.24,
+            "max": 22.24,
+            "variable": true,
+            "margin_min": null,
+            "margin_max": null,
+            "intro_apr": null,
+            "intro_months": null
+          },
+          "quote": "Purchase Annual 14.24% to 22.24%.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "14.24% to 22.24% (variable)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "balance_transfer_apr": {
+          "raw_value": "14.24% to 22.24% (variable)",
+          "normalized_value": {
+            "min": 14.24,
+            "max": 22.24,
+            "variable": true,
+            "margin_min": null,
+            "margin_max": null,
+            "intro_apr": null,
+            "intro_months": null
+          },
+          "quote": "Balance Transfer APR 14.24% to 22.24%.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "14.24% to 22.24% (variable)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "\"This account may not be eligible for balance transfers\"",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "balance_transfer_fee": {
+          "raw_value": "Either $5 or 5% of the amount of each transfer, whichever is greater",
+          "normalized_value": {
+            "pct": 5,
+            "min_usd": 5,
+            "max_usd": null
+          },
+          "quote": "Balance Transfers Either $5 or 5% of the amount of each transfer, whichever is greater.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "Either $5 or 5% of the amount of each transfer, whichever is greater",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "cash_advance_apr": {
+          "raw_value": "24.99% (variable)",
+          "normalized_value": {
+            "min": 24.99,
+            "max": 24.99,
+            "variable": true,
+            "margin_min": null,
+            "margin_max": null,
+            "intro_apr": null,
+            "intro_months": null
+          },
+          "quote": "Cash Advance APR 24.99%.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "24.99% (variable)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "cash_advance_fee": {
+          "raw_value": "Either $10 or 5% of the amount of each transaction, whichever is greater",
+          "normalized_value": {
+            "pct": 5,
+            "min_usd": 10,
+            "max_usd": null
+          },
+          "quote": "Cash Advances Either $10 or 5% of the amount of each transaction, whichever is greater.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "Either $10 or 5% of the amount of each transaction, whichever is greater",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "late_fee": {
+          "raw_value": "Up to $39 (not more than the minimum payment due)",
+          "normalized_value": {
+            "first_usd": 39,
+            "repeat_usd": null,
+            "max_usd": 39
+          },
+          "quote": "Late Payment Up to $39.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "Up to $39 (not more than the minimum payment due)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "returned_payment_fee": {
+          "raw_value": "Up to $39",
+          "normalized_value": 39,
+          "quote": "Return Payment Up to $39.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "Up to $39",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "other_penalty_fees": {
+          "raw_value": "Return Check None",
+          "normalized_value": {
+            "Return Check": 0
+          },
+          "quote": "Return Check None",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "Return Check None",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "penalty_apr": {
+          "raw_value": "Penalty APR may apply after a late or returned payment",
+          "normalized_value": {
+            "max": null,
+            "triggers": [
+              "Fail to make a Minimum Payment by the date and time it is due",
+              "Make a payment that is returned unpaid",
+              "Minimum Payment not received within 60 days of due date (applies to existing balances too)"
+            ],
+            "duration": "reviewed from time to time"
+          },
+          "quote": "we may apply the Penalty APR. We also may apply the Penalty APR if you make a payment to us that is returned unpaid",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 11,
+          "location_type": "text",
+          "status": "found",
+          "display": "Penalty APR may apply after a late or returned payment",
+          "confidence": "medium",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "penalty APR rate not located in the extracted text",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "payment_due_days": {
+          "raw_value": "minimum of 21 days",
+          "normalized_value": 21,
+          "quote": "Your due date will be a minimum of 21 days after the close of each billing cycle",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "minimum of 21 days",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "late_fee_grace_days": {
+          "raw_value": null,
+          "normalized_value": null,
+          "quote": "",
+          "source_pdf": null,
+          "page": null,
+          "location_type": null,
+          "status": "not_present",
+          "display": "Not found in the submitted agreement",
+          "confidence": "high",
+          "approach_tag": "RULE",
+          "note": "not stated in the submitted agreement",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": null,
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "interest_free_grace_period": {
+          "raw_value": "We will not charge you interest on new purchases if you pay your entire balance or Interest Saving Balance by the due date each month.",
+          "normalized_value": null,
+          "quote": "We will not charge you interest on new purchases if you pay your entire balance or Interest Saving Balance by the due date each month.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "found",
+          "display": "We will not charge you interest on new purchases if you pay your entire balance or Interest Saving Balance by the due date each month.",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "annual_fee": {
+          "raw_value": "None",
+          "normalized_value": {
+            "first_year_usd": 0,
+            "min_usd": 0,
+            "max_usd": 0,
+            "initiation_usd": 0
+          },
+          "quote": "Annual Membership Fee None",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "stated_none",
+          "display": "None (stated in the agreement)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "foreign_transaction_fee": {
+          "raw_value": "None",
+          "normalized_value": 0,
+          "quote": "Foreign Transactions None",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "stated_none",
+          "display": "None (stated in the agreement)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "minimum_interest_charge": {
+          "raw_value": "None",
+          "normalized_value": 0,
+          "quote": "Minimum Interest Charge None",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 1,
+          "location_type": "table",
+          "status": "stated_none",
+          "display": "None (stated in the agreement)",
+          "confidence": "high",
+          "approach_tag": "TABLE_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "arbitration_clause": {
+          "raw_value": "true",
+          "normalized_value": true,
+          "quote": "Unless you timely reject the agreement to arbitrate, disputes with us may be resolved by binding arbitration",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 14,
+          "location_type": "text",
+          "status": "found",
+          "display": "true",
+          "confidence": "high",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "class_action_waiver": {
+          "raw_value": "true",
+          "normalized_value": true,
+          "quote": "Arbitration will proceed on an INDIVIDUAL BASIS, so class",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 18,
+          "location_type": "text",
+          "status": "found",
+          "display": "true",
+          "confidence": "medium",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "two-column layout",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "jury_trial_waiver": {
+          "raw_value": "within_arbitration",
+          "normalized_value": "within_arbitration",
+          "quote": "With arbitration, you cannot go to court, have a jury trial or initiate or participate in a class action for your dispute(s) with us.",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 14,
+          "location_type": "text",
+          "status": "found",
+          "display": "within_arbitration",
+          "confidence": "high",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "arbitration_opt_out": {
+          "raw_value": "within 60 days of account opening",
+          "normalized_value": {
+            "allowed": true,
+            "days": 60,
+            "from": "account_opening",
+            "method": [
+              "mail"
+            ]
+          },
+          "quote": "reject this agreement to arbitrate if you notify us within 60 days of account",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 18,
+          "location_type": "text",
+          "status": "found",
+          "display": "within 60 days of account opening",
+          "confidence": "medium",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "two-column layout",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "military_exception": {
+          "raw_value": "true",
+          "normalized_value": true,
+          "quote": "If you are covered by the Military Lending Act, then you are not bound by this arbitration agreement",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 18,
+          "location_type": "text",
+          "status": "found",
+          "display": "true",
+          "confidence": "high",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "small_claims_carveout": {
+          "raw_value": "true",
+          "normalized_value": true,
+          "quote": "Claim in a small claims court instead of arbitration if the Claim is in that court’s jurisdiction",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 18,
+          "location_type": "text",
+          "status": "found",
+          "display": "true",
+          "confidence": "medium",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "two-column layout",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        },
+        "governing_law_state": {
+          "raw_value": "federal law, as well as the law of Delaware",
+          "normalized_value": "DE",
+          "quote": "governed by federal law, as well as the law of Delaware",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf",
+          "page": 13,
+          "location_type": "text",
+          "status": "found",
+          "display": "federal law, as well as the law of Delaware",
+          "confidence": "high",
+          "approach_tag": "TEXT_EXTRACT",
+          "note": "",
+          "validation": "passed",
+          "validation_errors": [],
+          "lineage": {
+            "source_sha256": "7c67a4bbb436a45e161c234c60ec0723e55fac5971b7355272dd24184bf291bc",
+            "run_id": null,
+            "attempts": 1,
+            "model": "claude-sonnet-5-5",
+            "ocr_model": null,
+            "prompt_version": "extract-v2",
+            "code_version": null
+          }
+        }
+      },
+      "regulations_mentioned": [
+        {
+          "reg_code": "FAA",
+          "mention_type": "cited_by_name",
+          "state": null,
+          "quote": "reement to arbitrate is governed by the Federal Arbitration Act, 9 U.S.C. §§ 1 et seq. regarded as agents or representatives of us in connection with the account, or the subject matter of the claim or dispute at issue. Can",
+          "page_no": 18,
+          "confidence": "high",
+          "validation": "passed",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf"
+        },
+        {
+          "reg_code": "FCBA",
+          "mention_type": "cited_by_name",
+          "state": null,
+          "quote": "ghts and our responsibilities under the Fair Credit Billing Act. What To Do If You Find A Mistake On Your Statement If you think there is an error on your statement, contact us in writing at the Customer Service address sho",
+          "page_no": 16,
+          "confidence": "high",
+          "validation": "passed",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf"
+        },
+        {
+          "reg_code": "FCBA",
+          "mention_type": "notice_included",
+          "state": null,
+          "quote": "hts are included in this Agreement. See Your Billing Rights section for full details. Penalty Fees: A single violation of each type will not exceed $28. However, if another violation of the same type occurs within six m",
+          "page_no": 1,
+          "confidence": "high",
+          "validation": "passed",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf"
+        },
+        {
+          "reg_code": "MLA",
+          "mention_type": "cited_by_name",
+          "state": null,
+          "quote": "credit transaction; any application fee Military Lending Act Notice charged (other than certain application fees for specified credit transactions or accounts); and any participation fee charged (other than certain parti",
+          "page_no": 14,
+          "confidence": "high",
+          "validation": "passed",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf"
+        },
+        {
+          "reg_code": "MLA",
+          "mention_type": "exception",
+          "state": null,
+          "quote": "If you are covered by the Military Lending Act, then you are not bound by this arbitration agreement",
+          "page_no": 18,
+          "confidence": "high",
+          "validation": "passed",
+          "source_pdf": "COL00067 Amazon Visa Signature Agreement.pdf-255616.pdf"
+        }
+      ],
+      "coverage": {
+        "found": [
+          "submission_id",
+          "card_name",
+          "issuer_name_in_pdf",
+          "charter_hint",
+          "card_type",
+          "market_scope",
+          "issuer_contact",
+          "purchase_apr",
+          "balance_transfer_apr",
+          "balance_transfer_fee",
+          "cash_advance_apr",
+          "cash_advance_fee",
+          "late_fee",
+          "returned_payment_fee",
+          "other_penalty_fees",
+          "penalty_apr",
+          "payment_due_days",
+          "interest_free_grace_period",
+          "arbitration_clause",
+          "class_action_waiver",
+          "jury_trial_waiver",
+          "arbitration_opt_out",
+          "military_exception",
+          "small_claims_carveout",
+          "governing_law_state"
+        ],
+        "stated_none": [
+          "annual_fee",
+          "foreign_transaction_fee",
+          "minimum_interest_charge"
+        ],
+        "not_applicable": [],
+        "not_present": [
+          "effective_date",
+          "secured",
+          "late_fee_grace_days"
+        ],
+        "unreadable": [],
+        "ambiguous": []
+      },
+      "needs_manual_review": false,
+      "review_reasons": [],
+      "pipeline_stage": "validated",
+      "product_name": "COL00067 Amazon Visa Signature Agreement",
+      "products_in_same_pdfs": []
+    }
+  ],
+  "conflicts": []
+}

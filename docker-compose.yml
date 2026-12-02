@@ -1,0 +1,46 @@
+# Postgres (cc schema from the extraction pipeline + the new chat schema), Qdrant, and the API.
+#   docker compose up -d postgres qdrant
+#   python -m app.ingest.load_postgres data/json
+#   python -m app.ingest.index_qdrant data/json --recreate --register
+#   docker compose up -d api
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: cc
+      POSTGRES_DB: cc
+    ports: ["5433:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # init scripts run in file-name order: the pipeline's own schema first, then ours
+      - ../_pipeline_work/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../_pipeline_work/db/seed_field_definitions.sql:/docker-entrypoint-initdb.d/02_seed_field_definitions.sql:ro
+      - ../_pipeline_work/db/seed_regulations.sql:/docker-entrypoint-initdb.d/03_seed_regulations.sql:ro
+      - ./db/05_extend_enums.sql:/docker-entrypoint-initdb.d/05_extend_enums.sql:ro
+      - ./db/10_chat_schema.sql:/docker-entrypoint-initdb.d/10_chat_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cc"]
+      interval: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.11.3
+    ports: ["6335:6333"]
+    volumes: [qdrantdata:/qdrant/storage]
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://cc:cc@postgres:5432/cc
+      DATABASE_RO_URL: postgresql://chat_ro:chat_ro@postgres:5432/cc
+      QDRANT_URL: http://qdrant:6333
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    ports: ["8000:8000"]
+
+volumes:
+  pgdata:
+  qdrantdata:
